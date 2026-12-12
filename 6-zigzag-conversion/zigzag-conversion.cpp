@@ -1,33 +1,25 @@
 class Solution {
 public:
     string convert(string s, int numRows) {
-        if(numRows == 1 || numRows >= s.size())
-            return s;
-
-        vector<string> ans(numRows);
-
-        int row = 0;
-        int direction = 1;
-
-        for(int i = 0; i < s.size(); i++) {
-
-            ans[row] += s[i];
-
-            if(row == 0)
-                direction = 1;
-
-            else if(row == numRows - 1)
-                direction = -1;
-
-            row += direction;
+        int n = s.size();
+        if (n == 0 || numRows==1 || numRows >= n) return s;
+        string ans;
+        int charectersection = 2 * (numRows - 1);
+        for (int r = 0; r < numRows; r++) {
+            int index = r;
+            while (index < n) {
+                ans += s[index];
+                if (r != 0 && r != numRows - 1) {
+                    int characterbetween = charectersection - (2 * r);
+                    int secondindex = index + characterbetween;
+                    if (secondindex < n) {
+                        ans += s[secondindex];
+                    }
+                }
+            index += charectersection;
+            }
         }
 
-        string result = "";
-
-        for(int i = 0; i < numRows; i++) {
-            result += ans[i];
-        }
-
-        return result;
+        return ans;
     }
 };
